@@ -1,0 +1,234 @@
+/* =============================
+   THEME VARIABLES
+   ============================= */
+:root {
+  --bg-panel: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  --border-soft: rgba(255,255,255,0.08);
+  --text-primary: #e9f6ff;
+  --text-accent: #bfe9ff;
+  --accent-cyan: #49e5ff;
+  --accent-cyan-deep: #17b5ff;
+  --accent-pink: #ff5fa8;
+  --accent-violet: #7b6dff;
+  --glass-blur: 10px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-strong: 0 12px 42px -8px rgba(0,0,0,0.65), 0 4px 14px -4px rgba(0,0,0,0.55);
+  --shadow-soft: 0 8px 26px -6px rgba(0,0,0,0.5);
+  --transition-fast: 0.14s ease;
+  --transition-medium: 0.28s cubic-bezier(.4,.8,.2,1);
+  --focus-outline: 0 0 0 3px rgba(90,220,255,0.6), 0 0 0 6px rgba(90,220,255,0.15);
+}
+
+.calc-container {
+  width: 390px;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  padding: 2.4em 2.4em 2.2em;
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-strong);
+  text-align: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--text-primary);
+  align-self: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInPanel 0.8s ease;
+}
+
+.calc-title {
+  margin: 0 0 1.1em 0;
+  color: var(--text-accent);
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-shadow: 0 3px 18px rgba(100,220,255,0.18);
+  position: relative;
+}
+.calc-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 68%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  opacity: 0.55;
+}
+
+.calc-display {
+  background: linear-gradient(92deg, rgba(14,24,36,0.75), rgba(12,22,32,0.55));
+  color: #f0fbff;
+  font-size: 1.62rem;
+  border-radius: var(--radius-md);
+  padding: 0.65em 1em;
+  margin-bottom: 1.35em;
+  text-align: right;
+  min-height: 2.7em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 -10px 20px rgba(0,0,0,0.55), 0 4px 16px rgba(0,0,0,0.5);
+  border: 1px solid rgba(150,240,255,0.08);
+  position: relative;
+}
+.calc-display::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8em;
+  margin-bottom: 0.9em;
+}
+
+/* Base button styles */
+.calc-buttons button,
+.fullname-btn {
+  padding: 0.9em 0;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: var(--radius-md);
+  color: #06141b;
+  cursor: pointer;
+  transition: var(--transition-fast), box-shadow var(--transition-medium);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.calc-buttons button::after, .fullname-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.5), transparent 60%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.5s ease, height 0.5s ease, opacity 0.4s ease;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+.calc-buttons button:active::after, .fullname-btn:active::after {
+  width: 180%;
+  height: 180%;
+  opacity: 0.25;
+}
+
+/* Number buttons */
+.calc-buttons button {
+  background: linear-gradient(180deg,#e6f0ff, #d0e6ff);
+}
+
+/* Operators column (last column) */
+.calc-buttons button:nth-child(4n) {
+  background: linear-gradient(185deg, var(--accent-cyan) 0%, var(--accent-cyan-deep) 95%);
+  font-weight: 800;
+  box-shadow: 0 10px 24px -8px rgba(60,230,255,0.3), inset 0 0 0 1px rgba(0,30,40,0.35);
+  border: 1px solid rgba(80,240,255,0.25);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+}
+
+/* Hover/active styles */
+.calc-buttons button:hover,
+.fullname-btn:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 18px 40px -10px rgba(0,0,0,0.75), 0 6px 20px -4px rgba(60,200,255,0.25);
+  filter: brightness(1.05);
+}
+.calc-buttons button:focus-visible,
+.fullname-btn:focus-visible,
+.calc-display:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-outline);
+}
+
+/* Clear and Equal button styles */
+.btn-clear {
+  background: linear-gradient(185deg,#ff6484,#ff2c68 95%);
+  font-weight: 800;
+  box-shadow: 0 10px 26px -8px rgba(255,70,125,0.4), inset 0 0 0 1px rgba(40,0,10,0.4);
+  border: 1px solid rgba(255,90,150,0.4);
+  text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+}
+
+.btn-equal {
+  background: linear-gradient(185deg,#63ffce,#17f0ff 95%);
+  font-weight: 900;
+  box-shadow: 0 10px 26px -8px rgba(70,255,220,0.35), inset 0 0 0 1px rgba(0,40,30,0.4);
+  border: 1px solid rgba(100,255,230,0.35);
+  text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+}
+
+/* Fullname / surname button (special) */
+.fullname-btn {
+  width: 100%;
+  margin-top: 0.75em;
+  background: linear-gradient(100deg, var(--accent-violet), var(--accent-pink));
+  color: #fff;
+  font-weight: 800;
+  border-radius: 14px;
+  padding: 1em 0;
+  box-shadow: 0 16px 40px -10px rgba(130,70,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.fullname-btn:hover {
+  filter: brightness(1.08) saturate(1.08);
+}
+
+/* Smaller screens */
+@media (max-width: 420px) {
+  .calc-container {
+    padding: 1.2em;
+  }
+  .calc-display {
+    font-size: 1.15rem;
+  }
+}
+
+/* small neon accent animation */
+.calc-container::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  top: -30%;
+  width: 150%;
+  height: 150%;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(60,200,255,0.08), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(200,120,255,0.05), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(100,160,255,0.04), transparent 65%);
+  pointer-events: none;
+  animation: floatGlow 7.5s ease-in-out infinite;
+}
+
+@keyframes floatGlow {
+  0% { transform: rotate(0deg) translateY(0px) scale(1); }
+  50% { transform: rotate(3deg) translateY(8px) scale(1.015); }
+  100% { transform: rotate(0deg) translateY(0px) scale(1); }
+}
+
+@keyframes fadeInPanel {
+  0% { opacity: 0; transform: translateY(14px) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
